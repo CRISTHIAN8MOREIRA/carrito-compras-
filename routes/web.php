@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\SaleController; // 👈 AGREGAR
+use App\Http\Controllers\SaleController;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken; // 👈 IMPORTANTE
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,6 +19,7 @@ Route::put('/products/{id}', [ProductController::class, 'update']);
 Route::delete('/products/{id}', [ProductController::class, 'destroy']);
 
 /**
- * Ruta de ventas
+ * Ruta de ventas (SIN CSRF)
  */
-Route::post('/sales', [SaleController::class, 'store']); // 👈 AGREGAR
+Route::post('/sales', [SaleController::class, 'store'])
+    ->withoutMiddleware([VerifyCsrfToken::class]); // ✅ AQUÍ ESTÁ LA SOLUCIÓN
